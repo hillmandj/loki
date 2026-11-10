@@ -286,7 +286,7 @@ func (p *Planner) planSection(descriptor *metastore.DataobjSectionDescriptor, st
 // admits reports whether a stream passes the query's per-stream filters. buckets is the shard
 // bucket range that the streams read of the object pushed down, or nil if it pushed none.
 func (p *Planner) admits(streamLabels labels.Labels, streamHash uint64, shard *QueryShard, buckets *shardBucketRange) bool {
-	if p.filterer != nil && p.filterer.ShouldFilter(streamLabels) {
+	if p.filterer != nil && p.filterer.ShouldFilterReadingLines(streamLabels) {
 		return false
 	}
 

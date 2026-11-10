@@ -193,6 +193,11 @@ func (f recordingFilterer) ShouldFilter(streamLabels labels.Labels) bool {
 	return f.Filterer.ShouldFilter(streamLabels)
 }
 
+func (f recordingFilterer) ShouldFilterReadingLines(streamLabels labels.Labels) bool {
+	f.asked.add(streamLabels.Get("app"))
+	return f.Filterer.ShouldFilterReadingLines(streamLabels)
+}
+
 func (f recordingFilterer) PushableLabelMatchers() []*labels.Matcher {
 	if !f.pushdown {
 		return nil
