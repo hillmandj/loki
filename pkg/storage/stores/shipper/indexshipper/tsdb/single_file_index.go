@@ -320,7 +320,7 @@ func (i *TSDBIndex) forSeriesAndLabels(ctx context.Context, fpFilter index.Finge
 }
 
 // Same as ForSeries, but the callback fn does not take a Labels parameter.
-// If filterer is non-nil, it is applied to each series, only decoding the labels needed by the filterer.
+// If filterer is non-nil, it is applied to each series with ShouldFilterReadingLines, only decoding the labels needed by the filterer.
 func (i *TSDBIndex) forSeriesNoLabels(ctx context.Context, fpFilter index.FingerprintFilter, filterer chunk.Filterer, from model.Time, through model.Time, fn func(model.Fingerprint, []index.ChunkMeta) (stop bool), matchers ...*labels.Matcher) error {
 	chks := ChunkMetasPool.Get()
 	defer func() { ChunkMetasPool.Put(chks) }()
@@ -354,7 +354,7 @@ func (i *TSDBIndex) forSeriesNoLabels(ctx context.Context, fpFilter index.Finger
 				continue
 			}
 
-			if filterer != nil && filterer.ShouldFilter(*lbls) {
+			if filterer != nil && filterer.ShouldFilterReadingLines(*lbls) {
 				continue
 			}
 
