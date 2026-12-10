@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.0.0-rc.7](https://github.com/grafana/loki/compare/v4.0.0-rc.6...v4.0.0-rc.7) (2026-12-10)
+
+
+### Features
+
+* **kafka:** Support configurable SASL mechanism [release-4.0.0] ([#26847](https://github.com/grafana/loki/issues/26847)) ([2ed7771](https://github.com/grafana/loki/commit/2ed7771a204eeacea0962938f5df22f799a29140))
+
+
+### Bug Fixes
+
+* **config:** Apply common filesystem chunks_directory to object_store config [release-4.0.0] ([#27038](https://github.com/grafana/loki/issues/27038)) ([ff8d852](https://github.com/grafana/loki/commit/ff8d8529fda2ca50bed823aaf047f47eeb65e4fa))
+* **deps:** Update github.com/grafana/dskit and indirect dependencies [release-4.0.0] ([#27012](https://github.com/grafana/loki/issues/27012)) ([14a6e21](https://github.com/grafana/loki/commit/14a6e21a600c134d69c8cde86c5961bf7ca42389))
+* **ingester:** Fix non-determinism in ingester sync flushes [release-4.0.0] ([#26895](https://github.com/grafana/loki/issues/26895)) ([3672544](https://github.com/grafana/loki/commit/3672544f67b016ad07631039e00360301ae6142c))
+
 ## [4.0.0-rc.6](https://github.com/grafana/loki/compare/v4.0.0-rc.5...v4.0.0-rc.6) (2026-11-27)
 
 
